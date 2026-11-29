@@ -49,7 +49,7 @@ func (s *socket) write() {
 	}
 }
 
-func (s *socket) GetID() uint64 {
+func (s *socket) GetId() uint64 {
 	return s.opts.id
 }
 

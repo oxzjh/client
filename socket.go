@@ -1,7 +1,7 @@
 package client
 
 type ISocket interface {
-	GetID() uint64
+	GetId() uint64
 	Write([]byte) bool
 	Close()
 }
