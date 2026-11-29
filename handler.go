@@ -23,6 +23,13 @@ type JsonHandler struct {
 	register   map[string]func(ISocket, json.RawMessage)
 }
 
+func (jh *JsonHandler) Reg(method string, h func(ISocket, json.RawMessage)) {
+	if _, ok := jh.register[method]; ok {
+		panic("Duplicate register method: " + method)
+	}
+	jh.register[method] = h
+}
+
 func (jh *JsonHandler) OnMessage(socket ISocket, message []byte) {
 	var resp jsonResponse
 	if json.Unmarshal(message, &resp) != nil {
